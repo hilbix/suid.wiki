@@ -13,7 +13,7 @@ But then you need some wrapper to call `sudo` with SUID again.  Well, `suid` is 
 
 1. install `suid` if you do not have already done so
 2. `cp /usr/bin/sudo /usr/bin/sudo.orig`
-3. `echo 'sudo:::*:C-::/usr/bin/sudo.orig' >> /etc/suid.conf.d/sudo.conf`
+3. `echo 'sudo:::*:C-::suid:/usr/bin/sudo.orig' >> /etc/suid.conf.d/sudo.conf`
 4. As ordinary user run `suid sudo -s` (or whatever command you are allowed to run)
 5. If this works, then you can remove the original `sudo`:  
    `rm -f /usr/bin/sudo`
