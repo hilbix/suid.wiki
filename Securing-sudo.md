@@ -16,7 +16,7 @@ But then you need some wrapper to call `sudo` with SUID again.  Well, `suid` is 
 3. `echo 'sudo:::*:C-::suid:/usr/bin/sudo.orig' >> /etc/suid.conf.d/sudo.conf`
 4. As ordinary user run `suid sudo -s` (or whatever command you are allowed to run)
 5. If this works, then you can remove the original `sudo`:  
-   `rm -f /usr/bin/sudo`
+   `suid sudo rm -f /usr/bin/sudo`
 
 This fixes CVE-2021-3156 for systems, which cannot patch `sudo`.
 
