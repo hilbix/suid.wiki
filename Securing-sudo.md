@@ -12,8 +12,8 @@ Hence there is only one option:  Remove the SUID flags on `sudo`!  Then `sudo` n
 But then you need some wrapper to call `sudo` with SUID again.  Well, `suid` is exactly this wrapper you need!
 
 1. install `suid` if you do not have already done so
-2. `cp /usr/bin/sudo /usr/bin/sudo.orig`
-3. `echo 'sudo:::*:C-::suid:/usr/bin/sudo.orig' >> /etc/suid.conf.d/sudo.conf`
+2. `sudo cp /usr/bin/sudo /usr/bin/sudo.orig`
+3. `sudo tee /etc/suid.conf.d/sudo.conf <<< 'sudo:::*:C-::suid:/usr/bin/sudo.orig'`
 4. As ordinary user run `suid sudo -s` (or whatever command you are allowed to run)
 5. If this works, then you can remove the original `sudo`:  
    `suid sudo rm -f /usr/bin/sudo`
