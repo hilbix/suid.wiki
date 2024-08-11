@@ -4,7 +4,7 @@
 
 `/etc/suid.conf.d/localhost.conf`:
 ```
-127.0.0.1-23::::T-:/:suid:/usr/local/bin/socklinger:-n-10:127.0.0.1\:443                                                    
+127.0.0.1-23::::T-:/:suid:/usr/local/bin/socklinger:-n-10:127.0.0.1\:23                                                    
 ```
 
 - `socklinger` is `suid` aware, so it switches back to the nonprivileged user
